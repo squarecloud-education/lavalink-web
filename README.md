@@ -1,33 +1,71 @@
 # 🔗 Square Lavalink
 ## Host Lavalink Audio Server on Square Cloud ☁️
 
-> 🌐 Easily host your own Lavalink audio server on Square Cloud and create powerful audio experiences from anywhere, right from your browser, with a beautiful and user-friendly interface.
+> 🌐 Easily host your own Lavalink audio server on Square Cloud and power your Discord music bot from the cloud.
 
 ---
 
 ## 🚀 How to host this project on Square Cloud
 
-### 📦 Quick Setup
+New to Square Cloud? Follow these steps in order. You will create an account, choose a plan and upload a ready-made zip: no coding needed.
 
-1. **Download**: Get the latest `.zip` file from the [releases page](https://github.com/squarecloud-education/lavalink-web/releases)
-2. **Upload**: Send the `.zip` file to Square Cloud
-3. **Configure Environment Variables**: Set the following variables in the Square Cloud dashboard:
-   - `LAVALINK_SERVER_PASSWORD`: Set a secure password for your Lavalink server
-4. **Connect**: Use the provided subdomain to connect your Lavalink client, REMEMBER to use the PORT `443` and `secure: true` in your client configuration.
+### 1️⃣ Create your Square Cloud account
 
-### 📝 Recommended Requirements
+Sign up on the [Square Cloud signup page](https://squarecloud.app/en/signup) with your email.
 
-For the best experience, it is recommended to use:
+### 2️⃣ Choose a plan
 
-- **1024MB RAM**
+Hosting on Square Cloud requires an active plan, and the upload in step 4 asks for one, so choose it now.
 
-You can run this project even on the most basic plan, such as the **Hobby** plan on Square Cloud.
+Lavalink needs **1 GB of RAM**: the **[Hobby plan](https://squarecloud.app/en/pricing)** runs it. If your bot plays music on many servers at once, the **[Standard plan](https://squarecloud.app/en/pricing)** gives it more RAM and CPU. Compare every plan and its price on the [pricing page](https://squarecloud.app/en/pricing).
+
+### 3️⃣ Download the project
+
+Download **`project.zip`** from the [latest release](https://github.com/squarecloud-education/lavalink-web/releases/latest). This is the file you upload in the next step: you don't need to extract it.
+
+### 4️⃣ Upload it to Square Cloud
+
+1. Open the [Square Cloud upload page](https://squarecloud.app/en/dashboard/new).
+2. Select the **zip** option and send the `project.zip` you downloaded.
+3. Select **Web Publication** and choose a subdomain, for example `my-lavalink`. Your server will be at `my-lavalink.squareweb.app`.
+4. Open **Advanced configuration** and add the environment variable `LAVALINK_SERVER_PASSWORD` with a long random password (32 characters or more). Your bot uses this password to connect.
+5. Click **Deploy**.
+
+![Uploading a project to Square Cloud](https://cdn.squarecloud.app/docs/articles/dashboard/uploading.gif)
+
+On the first boot, Lavalink downloads the [youtube-source](https://github.com/lavalink-devs/youtube-source) plugin, so give it a minute before connecting.
+
+### 5️⃣ Connect your bot
+
+Square Cloud serves your Lavalink over HTTPS, so connect on port **`443`** with **`secure: true`** (the field names change between client libraries):
+
+```javascript
+const node = {
+  host: "my-lavalink.squareweb.app", // <subdomain>.squareweb.app
+  port: 443,
+  password: process.env.LAVALINK_PASSWORD, // the LAVALINK_SERVER_PASSWORD you set
+  secure: true,
+};
+```
+
+> ⚠️ Discord requires [DAVE](https://daveprotocol.com/) (end-to-end encrypted voice) since March 2026. Use a Lavalink v4 client library with DAVE support, or your bot won't be able to join voice channels.
+
+📖 Need more details? Read the [full Lavalink guide](https://docs.squarecloud.app/en/tutorials/how-to-create-your-lavalink-server) in the Square Cloud documentation.
+
+---
+
+## 📦 What's inside
+
+- **Lavalink 4.2.2** (`Lavalink.jar`) with the **youtube-source 1.18.2** plugin, configured in `application.yml`.
+- `squarecloud.app`, the Square Cloud configuration file.
+
+`Lavalink.jar` is not stored in this repository: it ships inside the release `project.zip`. To build the project yourself, download `Lavalink.jar` from the [Lavalink 4.2.2 release](https://github.com/lavalink-devs/Lavalink/releases/tag/4.2.2) and put it next to `application.yml`.
 
 ---
 
 ## 📚 About the project
 
-The goal of this project is to let you host a Lavalink instance on Square Cloud, so you can create and manage audio streams from anywhere, directly from your browser, with a beautiful and user-friendly interface.
+The goal of this project is to let you host a Lavalink instance on Square Cloud, so your Discord music bots can stream audio from anywhere.
 
 ---
 

@@ -4,11 +4,16 @@ server: # REST and WS server
   http2:
     enabled: true # Whether to enable HTTP/2 support
 plugins:
+  youtube:
+    enabled: true # YouTube via the youtube-source plugin below
 #  name: # Name of the plugin
 #    some_key: some_value # Some key-value pair for the plugin
 #    another_key: another_value
 lavalink:
   plugins:
+    # Latest version: https://github.com/lavalink-devs/youtube-source/releases
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
+      snapshot: false
 #    - dependency: "com.github.example:example-plugin:1.0.0" # required, the coordinates of your plugin
 #      repository: "https://maven.example.com/releases" # optional, defaults to the Lavalink releases repository by default
 #      snapshot: false # optional, defaults to false, used to tell Lavalink to use the snapshot repository instead of the release repository
@@ -19,7 +24,7 @@ lavalink:
     password: ${LAVALINK_SERVER_PASSWORD}
     sources:
       # The default Youtube source is now deprecated and won't receive further updates. Please use https://github.com/lavalink-devs/youtube-source#plugin instead.
-      youtube: false
+      youtube: false # replaced by the youtube-source plugin
       bandcamp: true
       soundcloud: true
       twitch: true
