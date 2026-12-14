@@ -21,7 +21,9 @@ lavalink:
 #  defaultPluginRepository: "https://maven.lavalink.dev/releases" # optional, defaults to the Lavalink release repository
 #  defaultPluginSnapshotRepository: "https://maven.lavalink.dev/snapshots" # optional, defaults to the Lavalink snapshot repository
   server:
-    password: ${LAVALINK_SERVER_PASSWORD}
+    # Set LAVALINK_SERVER_PASSWORD in the app environment variables. Without it, Lavalink starts with a random
+    # password nobody knows and refuses every connection.
+    password: ${LAVALINK_SERVER_PASSWORD:${random.uuid}}
     sources:
       # The default Youtube source is now deprecated and won't receive further updates. Please use https://github.com/lavalink-devs/youtube-source#plugin instead.
       youtube: false # replaced by the youtube-source plugin

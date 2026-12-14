@@ -9,6 +9,8 @@
 
 New to Square Cloud? Follow these steps in order. You will create an account, choose a plan and upload a ready-made zip: no coding needed.
 
+> 💡 **Installing from the template catalog in the Square Cloud dashboard?** The dashboard generates the Lavalink password for you and shows it once at the end of the installation: save it. The steps below are for uploading the `project.zip` yourself.
+
 ### 1️⃣ Create your Square Cloud account
 
 Sign up on the [Square Cloud signup page](https://squarecloud.app/en/signup) with your email.
@@ -28,8 +30,10 @@ Download **`project.zip`** from the [latest release](https://github.com/squarecl
 1. Open the [Square Cloud upload page](https://squarecloud.app/en/dashboard/new).
 2. Select the **zip** option and send the `project.zip` you downloaded.
 3. Select **Web Publication** and choose a subdomain, for example `my-lavalink`. Your server will be at `my-lavalink.squareweb.app`.
-4. Open **Advanced configuration** and add the environment variable `LAVALINK_SERVER_PASSWORD` with a long random password (32 characters or more). Your bot uses this password to connect.
+4. Open **Advanced configuration** and add the environment variable `LAVALINK_SERVER_PASSWORD` with your own random password, 32 characters or more (for example, the output of `openssl rand -hex 32`). Your bot uses this password to connect, and anyone who has it can use your server.
 5. Click **Deploy**.
+
+The project ships with no password on purpose: without `LAVALINK_SERVER_PASSWORD`, Lavalink starts with a random password nobody knows and refuses every connection (the log shows `Authorization failed` or `Authentication failed` lines). Set the variable and restart the app.
 
 ![Uploading a project to Square Cloud](https://cdn.squarecloud.app/docs/articles/dashboard/uploading.gif)
 
@@ -56,7 +60,7 @@ const node = {
 
 ## 📦 What's inside
 
-- **Lavalink 4.2.2** (`Lavalink.jar`) with the **youtube-source 1.18.2** plugin, configured in `application.yml`.
+- **Lavalink 4.2.2** (`Lavalink.jar`) with the **youtube-source 1.18.2** plugin, configured in `application.yml`. The `Lavalink.jar` in the release is the official one: its SHA-256 is `8cb801e591072c3689fafd71ccf571a95a4ead3cc35dfc045e157d763d89119a`, the same as the [Lavalink 4.2.2 release](https://github.com/lavalink-devs/Lavalink/releases/tag/4.2.2).
 - `squarecloud.app`, the Square Cloud configuration file.
 
 `Lavalink.jar` is not stored in this repository: it ships inside the release `project.zip`. To build the project yourself, download `Lavalink.jar` from the [Lavalink 4.2.2 release](https://github.com/lavalink-devs/Lavalink/releases/tag/4.2.2) and put it next to `application.yml`.
